@@ -6,11 +6,11 @@
 #controls{flex-wrap:wrap;justify-content:center;width:max-content;max-width:96vw;bottom:max(7px,env(safe-area-inset-bottom))}#hint{display:none}#geoStatus{position:absolute;left:max(10px,env(safe-area-inset-left));bottom:calc(max(7px,env(safe-area-inset-bottom)) + 64px);font:10px sans-serif;max-width:75vw;color:#c0cbe1;pointer-events:none;text-shadow:0 1px 4px #000}#credit{position:absolute;right:8px;bottom:calc(max(7px,env(safe-area-inset-bottom)) + 64px);font:9px sans-serif;color:#c0cbe1;z-index:4}#credit a{color:inherit}#geoPanel{position:absolute;z-index:6;top:50%;left:50%;transform:translate(-50%,-50%);width:min(430px,94vw);max-height:92dvh;overflow:auto;padding:18px;background:#0b1423f7;border:1px solid #8199c5;border-radius:8px;box-shadow:0 0 0 100vmax #0009;font:13px/1.6 sans-serif}#geoPanel[hidden],#credit[hidden]{display:none}#geoPanel h2{font:18px monospace;margin:0 0 10px;color:#c3d1ee}#geoPanel p{margin:8px 0;color:#aebcd0}#geoPanel button{font:12px sans-serif;padding:10px}#geoPanel input,#geoPanel select{width:100%;font:16px sans-serif;padding:9px;margin:4px 0 8px;background:#111e31;border:1px solid #526783;color:#e6edf8;border-radius:4px}#geoPanel .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}#geoPanel .actions{display:flex;flex-wrap:wrap;gap:6px}#geoPanel .close{float:right}#geoMessage{min-height:22px;color:#e5b49d!important}#modeLabel{color:#b0e5cf}@media(max-width:600px){#controls button{padding:10px 7px;font-size:10px}#geoStatus{font-size:9px;max-width:56vw}#credit{font-size:8px}}@media(orientation:landscape) and (max-height:500px){#controls{gap:3px}#controls button{padding:7px;font-size:9px}#geoStatus,#credit{bottom:42px}#geoPanel{padding:12px}}
 </style></head><body>
 <canvas id="view" aria-label="全周囲モニター。ドラッグで視点を操作できます"></canvas><div id="overlay"></div>
-<div id="top"><div><div class="name">RX-105 Ξ</div><div class="sub">PANORAMIC DISPLAY SYSTEM / U.C.0105 / V2.1</div></div><div class="live"><span id="modeLabel">SIMULATION MODE</span><br><span id="gpsStatus">GPS / STANDBY</span><br><span id="clock">00:00:00</span> / SIM</div></div>
+<div id="top"><div><div class="name">RX-105 Ξ</div><div class="sub">PANORAMIC DISPLAY SYSTEM / U.C.0105 / V2.2</div></div><div class="live"><span id="modeLabel">SIMULATION MODE</span><br><span id="gpsStatus">GPS / STANDBY</span><br><span id="clock">00:00:00</span> / SIM</div></div>
 <div id="hint">ドラッグ：360°視点操作　／　矢印キー：視点　／　W・S：速度</div>
 <div id="controls"><button id="geo">MAP / GPS</button><button id="reset">FRONT</button><button id="fly" class="active">FLIGHT</button><button id="night">NIGHT</button><button id="hud">HUD ON</button><button id="altDown">ALT −</button><button id="altUp">ALT +</button><button id="slow">SPD −</button><button id="fast">SPD +</button><button id="reboot">BOOT</button></div>
-<div id="geoStatus" role="status">架空都市 / MAP・GPS から実在都市へ</div><div id="credit" hidden><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>
-<section id="geoPanel" hidden aria-label="地図と現在地の設定"><button class="close" id="geoClose">閉じる</button><h2>REAL WORLD LINK</h2><p>実在する建物・道路を簡易3D化します。現在地は約100m単位に丸めて地図サーバー（Overpass API、障害時はPrivate.coffee）へ送信します。位置情報の取得・送信はボタン操作時のみ。取得した位置は保存しません。</p><div class="actions"><button id="gps">現在地から読み込む</button><button id="fiction">架空都市に戻る</button></div><p>GPSが使えない場合</p><label>サンプル地点<select id="preset"><option value="35.6812,139.7671">東京駅周辺</option><option value="35.4658,139.6223">横浜駅周辺</option><option value="">緯度・経度を入力</option></select></label><div class="pair"><label>緯度<input id="lat" type="number" step="any" value="35.6812"></label><label>経度<input id="lon" type="number" step="any" value="139.7671"></label></div><div class="actions"><button id="loadMap">指定地点を読み込む</button></div><p id="geoMessage" role="status">取得範囲：約800m四方（地図中心から東西南北400m）。建物の高さは未登録の場合に推定します。</p></section>
+<div id="geoStatus" role="status">架空都市 / MAP・GPS から実在都市へ</div><div id="credit" hidden><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a> · <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener noreferrer">© OpenMapTiles</a></div>
+<section id="geoPanel" hidden aria-label="地図と現在地の設定"><button class="close" id="geoClose">閉じる</button><h2>REAL WORLD LINK</h2><p>実在する建物・道路を簡易3D化します。現在地は約100m単位に丸めて地図タイルの指定に使用し、OpenFreeMapへ周辺タイルの番号を送信します。位置情報の取得・送信はボタン操作時のみ。取得した位置は保存しません。</p><div class="actions"><button id="gps">現在地から読み込む</button><button id="fiction">架空都市に戻る</button></div><p>GPSが使えない場合</p><label>サンプル地点<select id="preset"><option value="35.6812,139.7671">東京駅周辺</option><option value="35.4658,139.6223">横浜駅周辺</option><option value="">緯度・経度を入力</option></select></label><div class="pair"><label>緯度<input id="lat" type="number" step="any" value="35.6812"></label><label>経度<input id="lon" type="number" step="any" value="139.7671"></label></div><div class="actions"><button id="loadMap">指定地点を読み込む</button></div><p id="geoMessage" role="status">取得範囲：約800m四方（地図中心から東西南北400m）。無料のOpenFreeMapを使用。建物の高さは一部推定、形状は簡略化されています。</p></section>
 <div id="boot" role="button" tabindex="0" aria-label="起動演出をスキップ"><div class="bootinner"><div class="xi">Ξ</div><div class="bootname">RX-105 / SYSTEM</div><div class="bootlog" id="log"></div><div class="bar"><i id="progress"></i></div><small>ANAHEIM ELECTRONICS / SIMULATION<br> TAP TO SKIP</small></div></div>
 <script>
 (()=>{'use strict';
@@ -68,7 +68,7 @@ $('altDown').onclick=()=>eye=clamp(eye-40,25,1200);$('altUp').onclick=()=>eye=cl
 // OSM data is requested only after an explicit user action. No analytics or persistent storage.
 let real=null, loading=false, lastQuery=0;const cache=new Map();
 const geoPanel=$('geoPanel'), msg=$('geoMessage');
-function statusReal(){if(real)$('geoStatus').textContent=`実在都市 / 建物 ${real.b.length} / 道路 ${real.r.length} / 高さ一部推定`}
+function statusReal(){if(real)$('geoStatus').textContent=`実在都市 / 建物形状 ${real.b.length} / 道路形状 ${real.r.length} / OpenFreeMap`}
 $('geo').onclick=()=>{geoPanel.hidden=false;setFlight(false)};$('geoClose').onclick=()=>geoPanel.hidden=true;
 $('preset').onchange=()=>{if($('preset').value){let [a,b]=$('preset').value.split(',');$('lat').value=a;$('lon').value=b}};
 $('fiction').onclick=()=>{if(loading)return;real=null;$('gpsStatus').textContent='GPS / STANDBY';tx=tz=yaw=0;eye=650;pitch=-.09;speed=125;setFlight(true);$('modeLabel').textContent='SIMULATION MODE';$('geoStatus').textContent='架空都市 / MAP・GPS から実在都市へ';$('credit').hidden=true;geoPanel.hidden=true};
@@ -76,26 +76,35 @@ function busy(v){loading=v;for(const id of ['gps','loadMap','fiction'])$(id).dis
 $('gps').onclick=()=>{$('gpsStatus').textContent='GPS / REQUEST';if(!navigator.geolocation){$('gpsStatus').textContent='GPS / UNAVAILABLE';msg.textContent='GPS非対応です。指定地点を使用してください。';return}if(!window.isSecureContext){$('gpsStatus').textContent='GPS / HTTPS REQUIRED';msg.textContent='GPSにはHTTPSが必要です。GitHub Pagesで開いてください。';return}busy(true);msg.textContent='現在地の取得中…';navigator.geolocation.getCurrentPosition(p=>{const a=Math.round(p.coords.latitude*1000)/1000,b=Math.round(p.coords.longitude*1000)/1000;$('gpsStatus').textContent='GPS / OK ±'+Math.round(p.coords.accuracy)+'m';$('preset').value='';$('lat').value=a;$('lon').value=b;busy(false);loadReal(a,b)},e=>{$('gpsStatus').textContent='GPS / FAILED';busy(false);msg.textContent='現在地を取得できませんでした。Safariの許可設定を確認するか、指定地点をお試しください。'}, {enableHighAccuracy:false,timeout:12000,maximumAge:60000})};
 $('loadMap').onclick=()=>{$('gpsStatus').textContent='GPS / MANUAL POINT';if(!$('lat').value.trim()||!$('lon').value.trim()){msg.textContent='緯度と経度を入力してください。';return}loadReal(Number($('lat').value),Number($('lon').value))};
 const MAP_RADIUS=400;
-const mapSources=[['Overpass API','https://overpass-api.de/api/interpreter'],['Private.coffee','https://overpass.private.coffee/api/interpreter']];
-async function queryMap(lat,lon){
- const dy=MAP_RADIUS/111320,dx=dy/Math.cos(lat*rad),box=[lat-dy,lon-dx,lat+dy,lon+dx].map(v=>v.toFixed(6)).join(',');
- const q=`[out:json][timeout:15];(way[building](${box});way[highway](${box}););out geom;`;
- let errors=[];
- for(let i=0;i<mapSources.length;i++){
-  const [name,url]=mapSources[i];
-  if(i)await new Promise(resolve=>setTimeout(resolve,2000));
-  msg.textContent=`地図取得中… ${i+1}/${mapSources.length} ${name}`;
-  $('modeLabel').textContent='MAP / LOADING '+(i+1)+'/2';
-  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),22000);
-  try{
-   const res=await fetch(url,{method:'POST',body:new URLSearchParams({data:q}),signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer'});
-   if(!res.ok){const err=new Error('HTTP '+res.status);err.stop=!(res.status>=500);throw err}
-   const data=await res.json();
-   if(data.remark||!Array.isArray(data.elements))throw new Error('地図データが不完全');
-   return data;
-  }catch(e){errors.push(name+': '+(e.name==='AbortError'?'タイムアウト':e.message));if(e.stop)break}finally{clearTimeout(timer)}
+// Minimal Mapbox Vector Tile reader (protobuf), no external JS dependencies.
+function fields(buf,fn){let i=0;const v=()=>{let n=0,m=1;for(let j=0;j<10;j++){if(i>=buf.length)throw Error('PBF truncated');let b=buf[i++];n+=(b&127)*m;if(b<128)return n;m*=128}throw Error('PBF varint')};while(i<buf.length){let tag=v(),f=Math.floor(tag/8),w=tag%8,a;if(!f)throw Error('PBF invalid tag');if(w===0)a=v();else if(w===2){let n=v();if(n>buf.length-i)throw Error('PBF invalid length');a=buf.subarray(i,i+n);i+=n}else if(w===1||w===5){let n=w===1?8:4;if(i+n>buf.length)throw Error('PBF truncated');a=buf.subarray(i,i+n);i+=n}else throw Error('PBF wire type');fn(f,w,a)}}
+const decoder=new TextDecoder();
+function packed(buf){let i=0,out=[];while(i<buf.length){let n=0,m=1,b;do{if(i>=buf.length||m>2**49)throw Error('PBF invalid packed');b=buf[i++];n+=(b&127)*m;m*=128}while(b>=128);out.push(n)}return out}
+function zig(v){return v%2?-(v+1)/2:v/2}
+function tileValue(buf){let result;fields(buf,(f,w,a)=>{if(f===1)result=decoder.decode(a);else if(f===2||f===3){let d=new DataView(a.buffer,a.byteOffset,a.byteLength);result=f===2?d.getFloat32(0,true):d.getFloat64(0,true)}else if(f===4||f===5)result=a;else if(f===6)result=zig(a);else if(f===7)result=Boolean(a)});return result}
+function geometry(values){let x=0,y=0,i=0,paths=[],p=null;while(i<values.length){let cmd=values[i++],op=cmd%8,n=Math.floor(cmd/8);if(n<=0)throw Error('MVT command');if(op===1||op===2){if(i+n*2>values.length)throw Error('MVT geometry');for(let j=0;j<n;j++){x+=zig(values[i++]);y+=zig(values[i++]);if(op===1){p=[];paths.push(p)}if(!p)throw Error('MVT path');p.push([x,y])}}else if(op===7){if(!p)throw Error('MVT ring');if(p.length)p.push(p[0])}else throw Error('MVT opcode')}return paths}
+function decodeTile(buf){let layers=[];fields(buf,(f,w,a)=>{if(f!==3||w!==2)return;let layer={name:'',extent:4096,keys:[],values:[],features:[]};fields(a,(f,w,a)=>{if(f===1)layer.name=decoder.decode(a);else if(f===2)layer.features.push(a);else if(f===3)layer.keys.push(decoder.decode(a));else if(f===4)layer.values.push(tileValue(a));else if(f===5)layer.extent=a});if(!['building','transportation'].includes(layer.name))return;let fs=[];for(let raw of layer.features){let tags=[],type=0,geo=[];fields(raw,(f,w,a)=>{if(f===2)tags.push(...(w===2?packed(a):[a]));else if(f===3)type=a;else if(f===4)geo.push(...(w===2?packed(a):[a]))});if((layer.name==='building'&&type!==3)||(layer.name==='transportation'&&type!==2))continue;let props={};for(let i=0;i+1<tags.length;i+=2)props[layer.keys[tags[i]]]=layer.values[tags[i+1]];fs.push({props,paths:geometry(geo)})}layer.features=fs;layers.push(layer)});return layers}
+function merc(lat,lon,n){let s=Math.sin(lat*rad);return [(lon+180)/360*n,(.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n]}
+function tilePoint(x,y,n,lat,lon){let a=Math.atan(Math.sinh(Math.PI*(1-2*y/n)))/rad,b=x/n*360-180;return [(b-lon)*111320*Math.cos(lat*rad),(a-lat)*111320]}
+function tileScene(tiles,z,lat,lon){let b=[],r=[],seen=new Set(),n=2**z;
+ for(let t of tiles)for(let l of decodeTile(t.data))for(let f of l.features)for(let path of f.paths){if(path.length<2)continue;let pts=path.map(p=>tilePoint(t.x+p[0]/l.extent,t.y+p[1]/l.extent,n,lat,lon));let minx=Math.min(...pts.map(p=>p[0])),maxx=Math.max(...pts.map(p=>p[0])),minz=Math.min(...pts.map(p=>p[1])),maxz=Math.max(...pts.map(p=>p[1]));if(minx>MAP_RADIUS||maxx< -MAP_RADIUS||minz>MAP_RADIUS||maxz< -MAP_RADIUS)continue;
+ let key=l.name+':'+[minx,maxx,minz,maxz].map(v=>Math.round(v*2)).join(',')+':'+pts.length;if(seen.has(key))continue;seen.add(key);
+ if(l.name==='building'){if(pts.length<4||f.props.hide_3d===true||f.props.hide_3d===1)continue;let area=0;for(let i=1;i<path.length;i++)area+=path[i-1][0]*path[i][1]-path[i][0]*path[i-1][1];if(area<=0)continue;pts.pop();let x=pts.reduce((a,p)=>a+p[0],0)/pts.length,z=pts.reduce((a,p)=>a+p[1],0)/pts.length;let h=Number(f.props.render_height);if(!Number.isFinite(h)||h<=0)h=9;b.push({pts,x,z,h:clamp(h,2,300),d:Math.hypot(x,z),color:Math.abs(Math.sin(x*17+z*31)),name:''})}
+ else {let cls=f.props.class||'';if(['rail','transit','aerialway','ferry','pier','ship'].includes(cls))continue;r.push({pts,major:/^(motorway|trunk|primary|secondary|tertiary)$/.test(cls)})}
  }
- throw new Error(errors.join(' / '));
+ b.sort((a,b)=>a.d-b.d);return {b:b.slice(0,2400),r:r.slice(0,1200),lat,lon,source:'OpenFreeMap'}
+}
+async function mapFetch(url,binary=false){let ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000);try{let res=await fetch(url,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer'});if(!res.ok)throw Error('HTTP '+res.status);return binary?new Uint8Array(await res.arrayBuffer()):await res.json()}catch(e){throw Error(e.name==='AbortError'?'タイムアウト':e.message)}finally{clearTimeout(timer)}}
+const tileRoot='https://tiles.openfreemap.org';
+async function queryMap(lat,lon){let errors=[];for(let route of ['/planet/latest','/backup_planet']){try{
+ msg.textContent='地図情報取得中… OpenFreeMap '+(route.includes('backup')?'予備経路':'通常経路');$('modeLabel').textContent='MAP / CONNECTING';
+ let meta=await mapFetch(tileRoot+route),template=meta.tiles?.[0];if(!template||!template.startsWith(tileRoot+'/'))throw Error('タイルURL不明');let z=Math.min(14,Number(meta.maxzoom??14));if(!Number.isInteger(z)||z<13)throw Error('建物用ズームなし');let n=2**z,dy=MAP_RADIUS/111320,dx=dy/Math.cos(lat*rad),a=merc(lat+dy,lon-dx,n),b=merc(lat-dy,lon+dx,n),jobs=[];
+ for(let x=Math.floor(a[0]);x<=Math.floor(b[0]);x++)for(let y=Math.floor(a[1]);y<=Math.floor(b[1]);y++)jobs.push([x,y]);if(jobs.length>36)throw Error('取得範囲過大');let tiles=[];$('modeLabel').textContent='MAP / TILES';
+ // Request at most three tiles at once; no background or bulk prefetch.
+ for(let i=0;i<jobs.length;i+=3){msg.textContent=`地図タイル取得中… ${i}/${jobs.length}`;tiles.push(...await Promise.all(jobs.slice(i,i+3).map(async([x,y])=>({x,y,data:await mapFetch(template.replace('{z}',z).replace('{x}',x).replace('{y}',y),true)}))))}
+ let scene=tileScene(tiles,z,lat,lon);if(!scene.b.length&&!scene.r.length)throw Error('範囲内に建物・道路データなし');return scene;
+ }catch(e){errors.push((route.includes('backup')?'予備':'通常')+': '+e.message);if(/HTTP (429|403)/.test(e.message))break}}
+ throw Error(errors.join(' / '));
 }
 async function loadReal(lat,lon){
  if(loading)return;
@@ -105,12 +114,11 @@ async function loadReal(lat,lon){
  if(Date.now()-lastQuery<15000){msg.textContent='連続取得を避けるため、少し間隔を空けてください。';return}
  busy(true);lastQuery=Date.now();
  try{
-  let data=await queryMap(lat,lon),scene=parseMap(data,lat,lon);
+  let scene=await queryMap(lat,lon);
   if(!scene.b.length&&!scene.r.length)throw new Error('地図データなし');
   if(cache.size>=4)cache.delete(cache.keys().next().value);cache.set(key,scene);activate(scene);
- }catch(e){$('modeLabel').textContent='MAP / FAILED';msg.textContent='地図取得に失敗しました（'+e.message+'）。少し間隔を空けて再試行してください。';}finally{lastQuery=Date.now();busy(false)}
+ }catch(e){$('modeLabel').textContent='MAP / FAILED';msg.textContent='地図取得に失敗しました（'+e.message+'）。東京駅周辺でも試してください。通信エラーの詳細を確認できます。';}finally{lastQuery=Date.now();busy(false)}
 }
-function parseMap(data,lat,lon){let b=[],r=[],cos=Math.cos(lat*rad),point=p=>[(p.lon-lon)*111320*cos,(p.lat-lat)*111320];for(const e of data.elements){if(!e.geometry||e.geometry.length<2)continue;let pts=e.geometry.filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lon)).map(point),tags=e.tags||{};if(pts.length<2)continue;if(tags.building&&pts.length>=4&&Math.hypot(pts[0][0]-pts.at(-1)[0],pts[0][1]-pts.at(-1)[1])<.2){pts.pop();let x=pts.reduce((a,p)=>a+p[0],0)/pts.length,z=pts.reduce((a,p)=>a+p[1],0)/pts.length;let h=parseFloat(tags.height);if(!Number.isFinite(h)||h<=0){let lv=parseFloat(tags['building:levels']);h=Number.isFinite(lv)&&lv>0?lv*3.2:tags.building==='house'?7:tags.building==='apartments'?15:9}if(/ft|feet/i.test(tags.height||''))h*=.3048;b.push({pts,x,z,h:clamp(h,2,300),d:Math.hypot(x,z),name:tags.name||'',color:(e.id%7)/7})}else if(tags.highway){r.push({pts,major:/^(motorway|trunk|primary|secondary|tertiary)$/.test(tags.highway)})}}b.sort((a,b)=>a.d-b.d);return{b:b.slice(0,2400),r:r.slice(0,1200),lat,lon}}
 function activate(scene){real=scene;tx=tz=yaw=roll=0;pitch=-.36;eye=190;speed=45;setFlight(false);$('modeLabel').textContent='REAL WORLD / ONLINE';$('credit').hidden=false;statusReal();geoPanel.hidden=true;msg.textContent='読み込み完了'}
 // Near-plane clipping keeps polygons stable when the camera is close to a building.
 function camPoint(p){let x=p[0]-tx,y=p[1]-eye,z=p[2]-tz,a=x*cy-z*sy,b=x*sy+z*cy,q=y*cp-b*sp,v=y*sp+b*cp;return [a*cr-q*sr,a*sr+q*cr,v]}
