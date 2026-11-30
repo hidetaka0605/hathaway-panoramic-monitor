@@ -1,6 +1,6 @@
-/* RX-105 PWA 4.1. Cache the application shell only; never cache external map requests. */
+/* RX-105 PWA 4.2. Cache the application shell only; never cache external map requests. */
 const PREFIX='rx105-panorama-shell-';
-const CACHE=PREFIX+'4.1';
+const CACHE=PREFIX+'4.2';
 const root=new URL('./',self.registration.scope);
 const app=new URL('index.html',root).href;
 const assets=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'].map(p=>new URL(p,root).href);
